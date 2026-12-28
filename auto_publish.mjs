@@ -28,7 +28,7 @@ async function publishIG(publicVideoUrl, caption) {
   const container = await createRes.json();
   if (!createRes.ok || !container.id) throw new Error('IG container failed: ' + JSON.stringify(container));
 
-  for (let i = 0; i < 20; i++) {
+  for (let i = 0; i < 40; i++) {
     await new Promise((r) => setTimeout(r, 6000));
     const stRes = await fetch(`https://${igHost}/v21.0/${container.id}?fields=status_code&access_token=${encodeURIComponent(IG_ACCESS_TOKEN)}`);
     const st = await stRes.json();
